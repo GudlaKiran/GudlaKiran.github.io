@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kiran Gudla — Software Engineer</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0a0c10; --bg2: #111318; --bg3: #181c24;
+    --border: rgba(255,255,255,0.08); --border2: rgba(255,255,255,0.14);
+    --text: #e8eaf0; --muted: #8a8f9e;
+    --accent: #4f7cff; --accent2: #00d4a0; --accent3: #a78bfa;
+    --tag-bg: rgba(79,124,255,0.12); --tag-color: #7fa5ff;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; font-size: 15px; }
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 0 5vw; height: 60px; background: rgba(10,12,16,0.85); backdrop-filter: blur(12px); border-bottom: 0.5px solid var(--border); }
+  .nav-logo { font-size: 15px; font-weight: 600; letter-spacing: 0.02em; color: var(--text); text-decoration: none; }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a { color: var(--muted); font-size: 13px; text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta { background: var(--accent); color: #fff; border: none; padding: 7px 18px; border-radius: 6px; font-size: 13px; cursor: pointer; text-decoration: none; transition: opacity 0.2s; }
+  .nav-cta:hover { opacity: 0.85; }
+  section { padding: 96px 5vw 64px; max-width: 1100px; margin: 0 auto; }
+  #hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding-top: 120px; padding-bottom: 80px; max-width: 1100px; margin: 0 auto; padding-left: 5vw; padding-right: 5vw; }
+  .hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 500; letter-spacing: 0.1em; color: var(--accent2); text-transform: uppercase; margin-bottom: 24px; }
+  .hero-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent2); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.7); } }
+  .hero-name { font-size: clamp(42px, 7vw, 80px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 20px; }
+  .hero-name .line2 { color: var(--muted); font-weight: 300; }
+  .hero-desc { font-size: 17px; color: var(--muted); max-width: 540px; line-height: 1.75; margin-bottom: 40px; }
+  .hero-desc strong { color: var(--text); font-weight: 500; }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 60px; }
+  .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: #fff; padding: 12px 24px; border-radius: 8px; font-size: 14px; font-weight: 500; text-decoration: none; transition: opacity 0.2s; }
+  .btn-primary:hover { opacity: 0.85; }
+  .btn-secondary { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--text); border: 0.5px solid var(--border2); padding: 12px 24px; border-radius: 8px; font-size: 14px; font-weight: 500; text-decoration: none; transition: background 0.2s; }
+  .btn-secondary:hover { background: var(--bg3); }
+  .hero-stats { display: flex; gap: 40px; flex-wrap: wrap; border-top: 0.5px solid var(--border); padding-top: 40px; }
+  .stat-num { font-size: 28px; font-weight: 700; color: var(--text); letter-spacing: -0.02em; }
+  .stat-num span { color: var(--accent); }
+  .stat-label { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .section-header { margin-bottom: 48px; }
+  .section-eyebrow { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 10px; }
+  .section-title { font-size: 32px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+  .about-text p { color: var(--muted); margin-bottom: 16px; line-height: 1.8; }
+  .about-text p strong { color: var(--text); font-weight: 500; }
+  .cert-list { display: flex; flex-direction: column; gap: 10px; margin-top: 24px; }
+  .cert-item { display: flex; align-items: center; gap: 12px; background: var(--bg2); border: 0.5px solid var(--border); border-radius: 8px; padding: 12px 16px; font-size: 13px; color: var(--muted); }
+  .cert-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent2); flex-shrink: 0; }
+  .stack-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .stack-card { background: var(--bg2); border: 0.5px solid var(--border); border-radius: 8px; padding: 14px 16px; }
+  .stack-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 8px; font-weight: 600; }
+  .stack-items { font-size: 12px; color: var(--muted); line-height: 1.9; }
+  .timeline { display: flex; flex-direction: column; }
+  .timeline-item { display: grid; grid-template-columns: 180px 1fr; gap: 32px; padding: 32px 0; border-bottom: 0.5px solid var(--border); }
+  .timeline-item:last-child { border-bottom: none; }
+  .tl-period { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .tl-company { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+  .tl-loc { font-size: 12px; color: var(--muted); }
+  .tl-role { font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 12px; }
+  .tl-bullets { list-style: none; }
+  .tl-bullets li { font-size: 13px; color: var(--muted); padding: 4px 0 4px 16px; position: relative; line-height: 1.7; }
+  .tl-bullets li::before { content: ''; position: absolute; left: 0; top: 11px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+  .tl-bullets li strong { color: var(--text); font-weight: 500; }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+  .project-card { background: var(--bg2); border: 0.5px solid var(--border); border-radius: 12px; padding: 28px; display: flex; flex-direction: column; transition: border-color 0.2s, background 0.2s; }
+  .project-card:hover { border-color: var(--border2); background: var(--bg3); }
+  .project-card.featured { border-color: rgba(79,124,255,0.3); }
+  .project-badge { display: inline-block; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 10px; border-radius: 4px; margin-bottom: 16px; }
+  .badge-ai { background: rgba(167,139,250,0.15); color: var(--accent3); }
+  .badge-systems { background: rgba(0,212,160,0.12); color: var(--accent2); }
+  .badge-infra { background: rgba(79,124,255,0.12); color: var(--tag-color); }
+  .project-title { font-size: 17px; font-weight: 600; color: var(--text); margin-bottom: 10px; }
+  .project-desc { font-size: 13px; color: var(--muted); line-height: 1.75; margin-bottom: 20px; flex: 1; }
+  .project-metrics { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+  .metric { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 5px; }
+  .metric strong { color: var(--accent2); font-weight: 600; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+  .tag { background: var(--tag-bg); color: var(--tag-color); font-size: 11px; padding: 3px 9px; border-radius: 4px; font-weight: 500; }
+  .project-link { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--accent); text-decoration: none; border-top: 0.5px solid var(--border); padding-top: 16px; margin-top: auto; transition: gap 0.2s; }
+  .project-link:hover { gap: 10px; }
+  .contact-box { background: var(--bg2); border: 0.5px solid var(--border); border-radius: 16px; padding: 56px 48px; text-align: center; }
+  .contact-title { font-size: 36px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 14px; }
+  .contact-sub { font-size: 15px; color: var(--muted); margin-bottom: 36px; }
+  .contact-links { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  .contact-btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 22px; border-radius: 8px; font-size: 13px; font-weight: 500; text-decoration: none; border: 0.5px solid var(--border2); color: var(--text); background: transparent; transition: background 0.2s; }
+  .contact-btn:hover { background: var(--bg3); }
+  .contact-btn.primary-btn { background: var(--accent); border-color: transparent; color: #fff; }
+  .contact-btn.primary-btn:hover { opacity: 0.85; }
+  footer { border-top: 0.5px solid var(--border); padding: 28px 5vw; text-align: center; font-size: 12px; color: var(--muted); }
+  @media (max-width: 700px) {
+    .about-grid { grid-template-columns: 1fr; gap: 36px; }
+    .timeline-item { grid-template-columns: 1fr; gap: 8px; }
+    .tl-meta { display: flex; gap: 14px; align-items: baseline; flex-wrap: wrap; }
+    .contact-box { padding: 36px 24px; }
+    .nav-links { display: none; }
+    .stack-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#hero">Kiran<span>.</span></a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a class="nav-cta" href="#contact">Hire me</a>
+</nav>
+
+<section id="hero">
+  <div class="hero-eyebrow"><span class="hero-dot"></span>Available for opportunities</div>
+  <h1 class="hero-name">Kiran Gudla<br><span class="line2">Software Engineer</span></h1>
+  <p class="hero-desc">Building <strong>large-scale distributed systems</strong> and network infrastructure for 5+ years. Deep expertise in <strong>C++, Go, eBPF</strong>, Kubernetes networking, and SDN — now applying AI to infrastructure operations.</p>
+  <div class="hero-actions">
+    <a class="btn-primary" href="#projects">View projects →</a>
+    <a class="btn-secondary" href="https://github.com/GudlaKiran" target="_blank">GitHub</a>
+    <a class="btn-secondary" href="mailto:kirangudla624@gmail.com">Email me</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item"><div class="stat-num">5<span>+</span></div><div class="stat-label">Years experience</div></div>
+    <div class="stat-item"><div class="stat-num">8M<span>+</span></div><div class="stat-label">Daily network transactions</div></div>
+    <div class="stat-item"><div class="stat-num">99.99<span>%</span></div><div class="stat-label">System uptime achieved</div></div>
+    <div class="stat-item"><div class="stat-num">3</div><div class="stat-label">Cloud certifications</div></div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-header">
+    <div class="section-eyebrow">About</div>
+    <h2 class="section-title">Background & stack</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>Software engineer specializing in <strong>distributed systems and network infrastructure</strong>, with a track record of building high-throughput, high-availability systems at scale.</p>
+      <p>Currently at <strong>Charles Schwab</strong> in Dallas, TX, working on network infrastructure processing 5M+ daily events. Previously at Infosys and L&T Mindtree in Hyderabad, delivering NFV and SDN solutions for enterprise clients.</p>
+      <p>MS in <strong>Information Technology Management</strong> from Webster University (GPA 3.86), exploring the intersection of LLMs and infrastructure engineering.</p>
+      <div class="cert-list">
+        <div class="cert-item"><span class="cert-dot"></span>AWS Certified Developer – Associate</div>
+        <div class="cert-item"><span class="cert-dot"></span>Oracle Certified Professional: Java SE 17 Developer</div>
+        <div class="cert-item"><span class="cert-dot"></span>Microsoft Certified: Azure AI Fundamentals</div>
+      </div>
+    </div>
+    <div>
+      <div class="stack-grid">
+        <div class="stack-card"><div class="stack-label">Languages</div><div class="stack-items">C · C++ · Go<br>Python · Bash · SQL</div></div>
+        <div class="stack-card"><div class="stack-label">Networking</div><div class="stack-items">eBPF · CNI · SDN<br>NFV · Linux Kernel</div></div>
+        <div class="stack-card"><div class="stack-label">Cloud & Infra</div><div class="stack-items">Kubernetes · GCP<br>AWS · Docker · Terraform</div></div>
+        <div class="stack-card"><div class="stack-label">AI / Data</div><div class="stack-items">FastAPI · LangChain<br>OpenAI API · ChromaDB</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-header">
+    <div class="section-eyebrow">Experience</div>
+    <h2 class="section-title">Where I've worked</h2>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="tl-meta">
+        <div class="tl-period">Jul 2025 – Present</div>
+        <div class="tl-company">Charles Schwab</div>
+        <div class="tl-loc">Dallas, TX</div>
+      </div>
+      <div class="tl-content">
+        <div class="tl-role">Software Engineer</div>
+        <ul class="tl-bullets">
+          <li>C++ and Go systems code for network infrastructure processing <strong>5M+ daily events</strong> at 99.98% reliability</li>
+          <li>SDN controller integrations reducing network provisioning time by <strong>42%</strong> across hybrid cloud</li>
+          <li>Kubernetes CNI plugin customizations and eBPF programs for low-latency packet processing</li>
+          <li>Led design reviews contributing to 4 architectural decisions improving scalability by <strong>38%</strong></li>
+        </ul>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="tl-meta">
+        <div class="tl-period">May 2022 – Aug 2023</div>
+        <div class="tl-company">Infosys Ltd</div>
+        <div class="tl-loc">Hyderabad, India</div>
+      </div>
+      <div class="tl-content">
+        <div class="tl-role">Software Engineer</div>
+        <ul class="tl-bullets">
+          <li>NFV components in C, C++, and Go across <strong>6 production environments</strong></li>
+          <li>Linux kernel networking stack optimizations improving packet forwarding by <strong>44%</strong> under peak load</li>
+          <li>eBPF programs improving pod-to-pod communication latency by <strong>35%</strong> across production clusters</li>
+          <li>Mentored 3 junior engineers across networking codebases</li>
+        </ul>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="tl-meta">
+        <div class="tl-period">Dec 2019 – Apr 2022</div>
+        <div class="tl-company">L&T Mindtree</div>
+        <div class="tl-loc">Hyderabad, India</div>
+      </div>
+      <div class="tl-content">
+        <div class="tl-role">Junior Software Engineer</div>
+        <ul class="tl-bullets">
+          <li>C++ and Go systems code for distributed compute and storage infrastructure</li>
+          <li>Kubernetes CNI deployments maintaining <strong>99.9% availability</strong> for 20K+ users</li>
+          <li>Code reviews and documentation across 3 cross-functional projects</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-header">
+    <div class="section-eyebrow">Projects</div>
+    <h2 class="section-title">Selected work</h2>
+  </div>
+  <div class="projects-grid">
+    <div class="project-card">
+      <span class="project-badge badge-ai">AI · LLM</span>
+      <div class="project-title">NetMind AI</div>
+      <div class="project-desc">LLM-powered network operations assistant. Engineers query infrastructure in natural language — diagnose packet loss, explain eBPF metrics, generate Kubernetes runbooks. RAG over real networking docs for grounded answers.</div>
+      <div class="project-metrics">
+        <span class="metric"><strong>FastAPI</strong> backend</span>
+        <span class="metric"><strong>RAG</strong> + ChromaDB</span>
+      </div>
+      <div class="tag-row">
+        <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">LangChain</span><span class="tag">OpenAI</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Docker</span>
+      </div>
+      <a class="project-link" href="https://github.com/GudlaKiran/netmind-ai" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="project-card featured">
+      <span class="project-badge badge-systems">Systems · eBPF</span>
+      <div class="project-title">SDN & Kubernetes eBPF Platform</div>
+      <div class="project-desc">Custom SDN controller and eBPF-based Kubernetes CNI networking stack for hybrid cloud infrastructure. NFV components with Linux kernel integration achieving sub-microsecond packet processing.</div>
+      <div class="project-metrics">
+        <span class="metric"><strong>52%</strong> latency reduction</span>
+        <span class="metric"><strong>40%</strong> overhead reduction</span>
+      </div>
+      <div class="tag-row">
+        <span class="tag">C++</span><span class="tag">Go</span><span class="tag">eBPF</span><span class="tag">CNI</span><span class="tag">Kubernetes</span><span class="tag">GCP</span><span class="tag">Terraform</span>
+      </div>
+      <a class="project-link" href="https://github.com/GudlaKiran/sdn-kubernetes-ebpf-platform" target="_blank">View on GitHub →</a>
+    </div>
+    <div class="project-card">
+      <span class="project-badge badge-infra">Distributed Systems</span>
+      <div class="project-title">Distributed Systems Network Infrastructure</div>
+      <div class="project-desc">Network infrastructure backbone for large-scale distributed systems with SDN integrations, eBPF observability, and CNI policy enforcement built for 8M+ daily transactions at 99.99% uptime.</div>
+      <div class="project-metrics">
+        <span class="metric"><strong>8M+</strong> daily transactions</span>
+        <span class="metric"><strong>99.99%</strong> uptime</span>
+      </div>
+      <div class="tag-row">
+        <span class="tag">C</span><span class="tag">C++</span><span class="tag">Go</span><span class="tag">eBPF</span><span class="tag">Kubernetes</span><span class="tag">Linux Kernel</span><span class="tag">Terraform</span>
+      </div>
+      <a class="project-link" href="https://github.com/GudlaKiran/distributed-systems-network-infra" target="_blank">View on GitHub →</a>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-box">
+    <h2 class="contact-title">Let's work together</h2>
+    <p class="contact-sub">Open to senior engineering roles in distributed systems, network infrastructure, and applied AI.</p>
+    <div class="contact-links">
+      <a class="contact-btn primary-btn" href="mailto:kirangudla624@gmail.com">kirangudla624@gmail.com</a>
+      <a class="contact-btn" href="https://github.com/GudlaKiran" target="_blank">GitHub</a>
+      <a class="contact-btn" href="https://linkedin.com/in/kiran-gudla" target="_blank">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Kiran Gudla · Dallas, TX · Built with HTML, CSS &amp; no frameworks</p>
+</footer>
+
+</body>
+</html>
